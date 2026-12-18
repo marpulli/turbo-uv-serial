@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[manifest]
+members = [
+    "a",
+    "b",
+]
+
+[[package]]
+name = "a"
+version = "0.1.0"
+source = { virtual = "python/a" }
+
+[[package]]
+name = "b"
+version = "0.1.0"
+source = { virtual = "python/b" }

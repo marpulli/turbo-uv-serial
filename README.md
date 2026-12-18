@@ -40,3 +40,17 @@ Run tasks with the repository's pinned version of `turbo`:
 - `pnpm turbo build`: A basic command to build `app-a` and `app-b` in parallel.
 - `pnpm turbo build --filter=app-a`: Builds only `app-a` and its dependencies.
 - `pnpm turbo lint`: Runs lints in all packages in parallel.
+
+## Reproduction: tasks that start with `uv` run one at a time
+
+The `python/` folder is a uv workspace with two packages, `a` and `b`. `turbo.json` turns on `experimentalPythonWorkspaces` and `experimentalTaskCommand`, and defines two tasks:
+
+- `sleep` runs `uv run sleep 2`.
+- `sleep-env` runs `env uv run sleep 2`.
+
+```sh
+pnpm install
+uv lock
+pnpm exec turbo run sleep --filter=a --filter=b       # about 4 s: the tasks run one at a time
+pnpm exec turbo run sleep-env --filter=a --filter=b   # about 2 s: the tasks run in parallel
+```
